@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Fossiljägaren</title>
+        <link rel="icon" href="img/ammoniten.svg" />
+        <link rel="stylesheet" href="reset.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="hero">
+            <img src="img/utgravningen.svg" alt="" width="1366" height="400" />
+            <div class="hero-gradient"></div>
+            <div class="container hero-content">
+                <h1>Fossiljägaren</h1>
+                <p>Gräv fram benbitar, värva hjälpredor och fyll ditt museum.</p>
+            </div>
+        </header>
+        <main class="container game">
+            <section class="game-clicker">
+                <h2>Grävplatsen</h2>
+                <button type="button" id="game-button">Gräv</button>
+                <ul class="game-currency">
+                    <li>Benbitar: <span id="money"></span></li>
+                    <li>Per klick: <span id="mpc"></span></li>
+                    <li>Per sekund: <span id="mps"></span></li>
+                </ul>
+                <button type="button" id="restart-button">Börja om</button>
+            </section>
+            <section class="game-owned">
+                <h2>Ditt museum</h2>
+                <ul id="owned-list"></ul>
+            </section>
+            <section class="game-shop">
+                <h2>Uppgraderingar</h2>
+                <div id="upgrade-list"></div>
+            </section>
+        </main>
+        <footer class="container">
+            <p>Bild och ljud: gjorda för kursen Webbutveckling 1.</p>
+        </footer>
+        <div id="msgbox" aria-live="polite"></div>
+        <audio id="fanfar" src="audio/fanfar.wav"></audio>
+        <script src="js/clicker.js"></script>
+    </body>
+</html>

@@ -1,0 +1,207 @@
+/* ===== FÄRGERNA ===== */
+
+:root {
+    --color-page: #cdd1c7;
+    --color-card: #e6e8e3;
+    --color-text: #1c1717;
+    --color-border: #6b7060;
+}
+
+/* Storlekar som växer med skärmen, från utopia.fyi. De får stå som de är. */
+:root {
+    --text-m: clamp(1.13rem, 1.08rem + 0.22vw, 1.25rem);
+    --text-l: clamp(1.35rem, 1.24rem + 0.55vw, 1.67rem);
+    --text-xl: clamp(1.62rem, 1.41rem + 1.05vw, 2.22rem);
+
+    --space-s: clamp(0.88rem, 0.74rem + 0.65vw, 1.25rem);
+    --space-m: clamp(1.13rem, 0.86rem + 1.3vw, 1.88rem);
+    --space-l: clamp(1.69rem, 1.4rem + 1.41vw, 2.5rem);
+}
+
+/* ===== SIDAN ===== */
+
+body {
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font-family: sans-serif;
+    font-size: var(--text-m);
+}
+
+h1 {
+    font-size: var(--text-xl);
+    text-transform: uppercase;
+}
+
+h2 {
+    margin-bottom: var(--space-s);
+    font-size: var(--text-l);
+}
+
+.container {
+    width: min(75rem, 100% - 2 * var(--space-m));
+    margin: 0 auto;
+}
+
+footer {
+    padding: var(--space-l) 0;
+}
+
+/* ===== SIDHUVUDET =====
+ * Bilden, en mörk toning och texten ligger i samma ruta, ovanpå varandra.
+ * Byt bilden i index.html. Höjden på img får du ändra, resten kan stå som det är.
+ */
+
+.hero {
+    display: grid;
+    background-color: var(--color-text);
+}
+
+.hero > * {
+    grid-area: 1 / 1;
+}
+
+.hero > img {
+    width: 100%;
+    height: 40vh;
+    object-fit: cover;
+}
+
+.hero-gradient {
+    background: linear-gradient(to top, var(--color-text) 25%, transparent);
+}
+
+.hero-content {
+    align-self: end;
+    padding: var(--space-m) 0;
+    color: var(--color-page);
+}
+
+/* I mobilen är bilden lägre, så att knappen får plats */
+@media (max-width: 40rem) {
+    .hero > img {
+        height: 25vh;
+    }
+}
+
+/* ===== SPELET =====
+ * Tre delar på rad, som går ned under varandra när det blir trångt.
+ */
+
+.game {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+    margin-top: var(--space-l);
+}
+
+.game > section {
+    flex: 1 1 18rem;
+}
+
+.game-clicker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+}
+
+.game-currency,
+#owned-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#owned-list > li {
+    padding: var(--space-s) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ===== KNAPPARNA ===== */
+
+#game-button {
+    width: 10rem;
+    height: 10rem;
+    border: 2px solid transparent;
+    background-color: var(--color-text);
+    background-image: url("img/ammoniten.svg");
+    background-position: center;
+    background-size: cover;
+    color: var(--color-page);
+    font-size: var(--text-xl);
+    font-weight: bold;
+    cursor: pointer;
+    touch-action: manipulation; /* snabba tryck i mobilen ska inte zooma sidan */
+}
+
+#game-button:hover {
+    border-color: var(--color-border);
+}
+
+#restart-button {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* ===== BUTIKEN =====
+ * Korten skapas av clicker.js, så de står inte i index.html.
+ */
+
+.card {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    width: 100%;
+    margin-bottom: var(--space-s);
+    padding: var(--space-m) var(--space-s);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    text-align: start;
+    cursor: pointer;
+}
+
+.title {
+    font-weight: bold;
+}
+
+/* ===== RUTORNA =====
+ * Rutorna som dyker upp nere till höger. clicker.js sätter dit klassen,
+ * success när spelaren köper något och achievement när spelaren får beröm.
+ */
+
+#msgbox {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+}
+
+#msgbox > p {
+    margin-top: 0.5rem;
+    padding: var(--space-s);
+}
+
+.success {
+    background-color: #00fa9a;
+    color: #1c1717;
+}
+
+.achievement {
+    background-color: #663399;
+    color: #ffffff;
+}
+
+/* Per sekund blinkar när den är mer än 0 */
+
+.active {
+    animation: flash 1s infinite;
+}
+
+@keyframes flash {
+    50% {
+        opacity: 0.4;
+    }
+}
