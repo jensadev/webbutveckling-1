@@ -21,6 +21,8 @@
 /* ===== SIDAN ===== */
 
 body {
+    display: flex;
+    flex-direction: column;
     background-color: var(--color-page);
     color: var(--color-text);
     font-family: sans-serif;
@@ -42,45 +44,37 @@ h2 {
     margin: 0 auto;
 }
 
-footer {
-    padding: var(--space-l) 0;
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-m);
+    padding-top: var(--space-s);
 }
 
-/* ===== SIDHUVUDET =====
- * Bilden, en mörk toning och texten ligger i samma ruta, ovanpå varandra.
- * Byt bilden i index.html. Höjden på img får du ändra, resten kan stå som det är.
+/* Samma färg som längst ned i bilden, så att sidfoten smälter ihop med den */
+footer {
+    margin-top: auto;
+    padding: var(--space-s) 0;
+    background-color: #634a31;
+    color: #ffffff;
+}
+
+/* ===== BILDEN =====
+ * Ligger längst ned i fönstret, bakom spelet, och tonar upp i sidans färg.
+ * Byt bilden i index.html. Höjden får du ändra, resten kan stå som det är.
  */
 
-.hero {
-    display: grid;
-    background-color: var(--color-text);
-}
-
-.hero > * {
-    grid-area: 1 / 1;
-}
-
-.hero > img {
+.backdrop {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
     width: 100%;
-    height: 40vh;
+    height: 80vh;
     object-fit: cover;
-}
-
-.hero-gradient {
-    background: linear-gradient(to top, var(--color-text) 25%, transparent);
-}
-
-.hero-content {
-    align-self: end;
-    padding: var(--space-m) 0;
-    color: var(--color-page);
-}
-
-/* I mobilen är bilden lägre, så att knappen får plats */
-@media (max-width: 40rem) {
-    .hero > img {
-        height: 25vh;
-    }
+    object-position: bottom;
+    mask-image: linear-gradient(transparent, black 60%);
 }
 
 /* ===== SPELET =====
@@ -90,12 +84,16 @@ footer {
 .game {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-l);
-    margin-top: var(--space-l);
+    align-items: flex-start;
+    gap: var(--space-m);
+    margin-top: var(--space-s);
+    margin-bottom: var(--space-m);
 }
 
 .game > section {
     flex: 1 1 18rem;
+    padding: var(--space-m);
+    background-color: var(--color-card);
 }
 
 .game-clicker {
@@ -123,11 +121,11 @@ footer {
     width: 10rem;
     height: 10rem;
     border: 2px solid transparent;
-    background-color: var(--color-text);
+    background-color: #1c1717;
     background-image: url("img/ammoniten.svg");
     background-position: center;
     background-size: cover;
-    color: var(--color-page);
+    color: #ffffff;
     font-size: var(--text-xl);
     font-weight: bold;
     cursor: pointer;
@@ -158,7 +156,7 @@ footer {
     margin-bottom: var(--space-s);
     padding: var(--space-m) var(--space-s);
     border: 1px solid var(--color-border);
-    background-color: var(--color-card);
+    background-color: var(--color-page);
     color: var(--color-text);
     text-align: start;
     cursor: pointer;

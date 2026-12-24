@@ -78,10 +78,12 @@ function createCard(upgrade) {
 
     const title = document.createElement("span");
     title.classList.add("title");
+    title.textContent = upgrade.name;
     if (upgrade.perSecond > 0) {
-        title.textContent = `${upgrade.name}, +${upgrade.perSecond} per sekund`;
-    } else {
-        title.textContent = `${upgrade.name}, +${upgrade.perClick} per klick`;
+        title.textContent += `, +${upgrade.perSecond} per sekund`;
+    }
+    if (upgrade.perClick > 0) {
+        title.textContent += `, +${upgrade.perClick} per klick`;
     }
 
     const cost = document.createElement("span");
@@ -147,7 +149,7 @@ function checkAchievements() {
         if (!achievement.acquired && (enoughClicks || enoughUpgrades)) {
             achievement.acquired = true;
             message(achievement.description, "achievement");
-            fanfare.play();
+            fanfare.play().catch(() => {}); // webbläsaren stoppar ljudet före det första klicket
         }
     });
 }
