@@ -20,7 +20,7 @@ const upgrades = [
     { name: "Grävmaskin", baseCost: 1000, perSecond: 100, perClick: 0 },
 ];
 
-// Berömmet: visas efter så många klick (requiredClicks) eller så många köp (requiredUpgrades)
+// Achievements: visas efter så många klick (requiredClicks) eller så många köp (requiredUpgrades)
 const achievements = [
     { description: "Klickare, med licens att klicka!", requiredClicks: 10 },
     { description: "Tac-2 god!", requiredClicks: 10000 },
@@ -54,7 +54,7 @@ const mpcTracker = document.querySelector("#mpc"); // money per click
 const mpsTracker = document.querySelector("#mps"); // money per second
 const ownedList = document.querySelector("#owned-list");
 const upgradeList = document.querySelector("#upgrade-list");
-const msgbox = document.querySelector("#msgbox");
+const toasts = document.querySelector("#toasts");
 const fanfare = document.querySelector("#fanfar");
 
 // Det spelet håller reda på själv
@@ -110,7 +110,7 @@ function buy(upgrade) {
     moneyPerSecond += upgrade.perSecond;
     moneyPerClick += upgrade.perClick;
     renderOwned();
-    message(`Du köpte ${upgrade.name}!`, "success");
+    toast(`Du köpte ${upgrade.name}!`, "success");
 }
 
 // Visar det spelaren äger
@@ -141,25 +141,25 @@ function render() {
     });
 }
 
-// Ger beröm när spelaren har klickat eller köpt tillräckligt
+// Ger en achievement när spelaren har klickat eller köpt tillräckligt
 function checkAchievements() {
     achievements.forEach((achievement) => {
         const enoughClicks = numberOfClicks >= achievement.requiredClicks;
         const enoughUpgrades = acquiredUpgrades >= achievement.requiredUpgrades;
         if (!achievement.acquired && (enoughClicks || enoughUpgrades)) {
             achievement.acquired = true;
-            message(achievement.description, "achievement");
+            toast(achievement.description, "achievement");
             fanfare.play().catch(() => {}); // webbläsaren stoppar ljudet före det första klicket
         }
     });
 }
 
-// Visar en ruta i 2000 millisekunder. type blir rutans klass i style.css
-function message(text, type) {
+// Visar en toast i 2000 millisekunder. type blir dess klass i style.css
+function toast(text, type) {
     const p = document.createElement("p");
     p.classList.add(type);
     p.textContent = text;
-    msgbox.append(p);
+    toasts.append(p);
     setTimeout(() => p.remove(), 2000);
 }
 

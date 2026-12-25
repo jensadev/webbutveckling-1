@@ -166,18 +166,18 @@ footer {
     font-weight: bold;
 }
 
-/* ===== RUTORNA =====
+/* ===== TOASTS =====
  * Rutorna som dyker upp nere till höger. clicker.js sätter dit klassen,
- * success när spelaren köper något och achievement när spelaren får beröm.
+ * success när spelaren köper något och achievement när spelaren får en achievement.
  */
 
-#msgbox {
+#toasts {
     position: fixed;
     right: 1rem;
     bottom: 1rem;
 }
 
-#msgbox > p {
+#toasts > p {
     margin-top: 0.5rem;
     padding: var(--space-s);
 }
