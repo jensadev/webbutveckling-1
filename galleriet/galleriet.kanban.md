@@ -40,6 +40,10 @@ Ge galleriet ett sidhuvud med namnet till vänster och en meny till höger, så 
 
 ## Kan vänta
 
+#### Heron
+<!-- id: task-galleriet-heron -->
+Lägg en stor bild med en kort text överst i galleriet, så att besökaren direkt ser vad det handlar om.
+
 #### Dark mode
 <!-- id: task-galleriet-dark-mode -->
 Gör en knapp som slår på och av dark mode, så att besökaren själv kan välja hur galleriet ska se ut.
